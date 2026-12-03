@@ -1,10 +1,13 @@
-# Exploding Kittens (Pisicile explozive) – client-server TCP
+# SO2_PROIECT
+Proiectul de la SO2
+
+## Exploding Kittens (Pisicile explozive) – client-server TCP
 
 Proiect pentru Sisteme de Operare 2. Serverul conține logica de joc și gestionează
 mai multe meciuri în paralel (un thread per meci). Clientul este doar o interfață
 ncurses: nu aplică nicio regulă, doar afișează ce primește de la server.
 
-## Compilare
+### Compilare
 
 ```sh
 cmake -S . -B build
@@ -13,7 +16,7 @@ cmake --build build
 
 Dependențe: gcc, CMake ≥ 3.10, ncurses (`libncurses-dev` / `ncurses-devel`), pthreads.
 
-## Rulare
+### Rulare
 
 ```sh
 ./build/ek_server -p 5000                      # serverul
@@ -23,7 +26,7 @@ Dependențe: gcc, CMake ≥ 3.10, ncurses (`libncurses-dev` / `ncurses-devel`), 
 
 Terminalul trebuie să aibă minim 80x24.
 
-## Structura proiectului
+### Structura proiectului
 
 ```
 include/
@@ -31,6 +34,7 @@ include/
   server/   server.h, matchmaking.h, game.h, deck.h, player.h
   client/   client.h, client_net.h, game_view.h, log.h,
             ui.h, ui_lobby.h, ui_game.h, ui_help.h
+Proiect/    prototipul initial ncurses (nu face parte din build-ul CMake)
 src/
   common/   cards.c, protocol.c, net.c
   server/   main.c, server.c, matchmaking.c, game.c, deck.c
@@ -52,7 +56,7 @@ src/
 | `client/ui_help` | ecranul de Ajutor/Jurnal (taburi: Reguli, Cărți, Jurnal) |
 | `client/game_view` | starea afișată, completată doar din mesajele serverului |
 
-## Protocol
+### Protocol
 
 Text, câte o comandă pe linie (detalii în `include/common/protocol.h`).
 
@@ -64,12 +68,12 @@ Text, câte o comandă pe linie (detalii în `include/common/protocol.h`).
 | `REMATCH` | `OPPLEFT`, `GAMEOVER <castigator>` |
 | `QUIT` | |
 
-## Ramuri git
+### Ramuri git
 
 - `main` – versiuni stabile, predate la milestone-uri
 - `dev` – dezvoltare curentă; se face merge în `main` când e gata
 
-## Ce urmează (TODO)
+### Ce urmează (TODO)
 
 - `game_play_card()` – efectele cărților, perioada de Nope, perechi de pisici
 - `game_draw_card()` – tragere, Exploding Kitten / Defuse, sfârșitul meciului (`GAMEOVER`)
