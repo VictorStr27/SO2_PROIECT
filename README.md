@@ -26,6 +26,36 @@ Dependențe: gcc, CMake ≥ 3.10, ncurses (`libncurses-dev` / `ncurses-devel`), 
 
 Terminalul trebuie să aibă minim 80x24.
 
+### Capturi de ecran
+
+Capturi reale ale clientului (terminal 100x30), cu doi jucători conectați la același server.
+
+**Lobby** – meniul principal și profilul jucătorului
+
+![Lobby](docs/screenshots/01-lobby.png)
+
+**Așteptare adversar** – până când serverul cuplează doi jucători
+
+![Asteptare](docs/screenshots/02-asteptare.png)
+
+**Joc** – masa de joc, mâna ta, cartea selectată și jurnalul (vederea lui `ana`)
+
+![Joc](docs/screenshots/03-joc.png)
+
+**Joc** – același meci, din perspectiva adversarului (`bogdan`, care e la rând)
+
+![Joc adversar](docs/screenshots/03-joc-adversar.png)
+
+**Confirmare ieșire din meci**
+
+![Confirmare iesire](docs/screenshots/04-confirmare-iesire.png)
+
+**Ajutor / Jurnal** – taburile Reguli, Cărți și Jurnal
+
+![Reguli](docs/screenshots/05-ajutor-reguli.png)
+![Carti](docs/screenshots/06-ajutor-carti.png)
+![Jurnal](docs/screenshots/07-jurnal.png)
+
 ### Structura proiectului
 
 ```
