@@ -9,6 +9,11 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+/* MSG_NOSIGNAL nu exista pe macOS; acolo SIGPIPE e ignorat oricum in main(). */
+#ifndef MSG_NOSIGNAL
+#define MSG_NOSIGNAL 0
+#endif
+
 void net_conn_init(net_conn_t *conn, int fd)
 {
     conn->fd = fd;

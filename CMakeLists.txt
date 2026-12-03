@@ -10,7 +10,15 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 add_compile_options(-Wall -Wextra -Wpedantic)
-add_compile_definitions(_POSIX_C_SOURCE=200809L _DEFAULT_SOURCE)
+
+# Proiectul foloseste doar API-uri POSIX (socket, pthread, poll, ncurses).
+# Pe Linux (glibc) trebuie cerute explicit; pe macOS / BSD sunt vizibile implicit,
+# iar _POSIX_C_SOURCE le-ar ascunde pe cele BSD (ex. setsockopt flags).
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_compile_definitions(_POSIX_C_SOURCE=200809L _DEFAULT_SOURCE)
+elseif(APPLE)
+    add_compile_definitions(_DARWIN_C_SOURCE)
+endif()
 
 find_package(Threads REQUIRED)
 set(CURSES_NEED_NCURSES TRUE)
